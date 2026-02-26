@@ -1,0 +1,956 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Dashboard_Activity"
+    android:background="@color/white">
+
+    <ImageView
+        android:id="@+id/icmenu"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:src="@drawable/more"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"/>
+
+    <TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Co-Operative Credit Services"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        app:layout_constraintStart_toEndOf="@id/icmenu"
+        app:layout_constraintTop_toTopOf="@id/icmenu"
+        app:layout_constraintBottom_toBottomOf="@id/icmenu"
+        android:layout_marginStart="12dp"/>
+
+    <ImageView
+        android:id="@+id/icbell"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:src="@drawable/notification_bell"
+        app:layout_constraintTop_toTopOf="@id/icmenu"
+        app:layout_constraintBottom_toBottomOf="@id/icmenu"
+        app:layout_constraintEnd_toStartOf="@id/icSearch"
+        android:layout_marginEnd="16dp"/>
+
+    <ImageView
+        android:id="@+id/icSearch"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:src="@drawable/ic_search"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/icmenu"
+        app:layout_constraintBottom_toBottomOf="@id/icmenu"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardAccount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:padding="16dp"
+        android:background="@drawable/bg_card_dark"
+        app:layout_constraintTop_toBottomOf="@id/icmenu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/txtAccno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CP-SD-1205400000721"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/Acctype"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Saving Deposit"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintTop_toBottomOf="@id/txtAccno"
+            app:layout_constraintStart_toStartOf="@id/txtAccno"
+            app:layout_constraintEnd_toEndOf="@id/txtAccno" />
+
+        <ImageView
+            android:id="@+id/icchkBal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/check_bal"
+            android:scaleType="fitXY"
+            android:layout_marginTop="24dp"
+            app:layout_constraintTop_toBottomOf="@id/Acctype"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/icStatement"
+            app:layout_constraintHorizontal_chainStyle="spread"/>
+
+        <TextView
+            android:id="@+id/txtbal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Check Balance"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/icchkBal"
+            app:layout_constraintStart_toStartOf="@id/icchkBal"
+            app:layout_constraintEnd_toEndOf="@id/icchkBal" />
+
+        <ImageView
+            android:id="@+id/icStatement"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/acc_stat"
+            android:scaleType="fitXY"
+            app:layout_constraintTop_toTopOf="@id/icchkBal"
+            app:layout_constraintStart_toEndOf="@id/icchkBal"
+            app:layout_constraintEnd_toStartOf="@id/icQR"/>
+
+        <TextView
+            android:id="@+id/txtStatement"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Account Statement"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/icStatement"
+            app:layout_constraintStart_toStartOf="@id/icStatement"
+            app:layout_constraintEnd_toEndOf="@id/icStatement" />
+
+        <ImageView
+            android:id="@+id/icQR"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/ic_qr_code"
+            android:scaleType="fitXY"
+            app:layout_constraintTop_toTopOf="@id/icchkBal"
+            app:layout_constraintStart_toEndOf="@id/icStatement"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/txtQR"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Show QR"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/icQR"
+            app:layout_constraintStart_toStartOf="@id/icQR"
+            app:layout_constraintEnd_toEndOf="@id/icQR" />
+
+        <View
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="#66FFFFFF"
+            app:layout_constraintTop_toBottomOf="@id/txtQR"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Primary Account"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardAccount">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/moneyTransferTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Money Transfer"
+                android:textColor="#000000"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/toOtherBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/ownBtn"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/moneyTransferTitle">
+
+                <ImageView
+                    android:id="@+id/imgToOther"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/to_other"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="To Other"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgToOther"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Own Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ownBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/toBankBtn"
+                app:layout_constraintStart_toEndOf="@id/toOtherBtn"
+                app:layout_constraintTop_toTopOf="@id/toOtherBtn">
+
+                <ImageView
+                    android:id="@+id/imgOwn"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_own"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Own"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgOwn"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- To Bank Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/toBankBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/beneficiaryBtn"
+                app:layout_constraintStart_toEndOf="@id/ownBtn"
+                app:layout_constraintTop_toTopOf="@id/toOtherBtn">
+
+                <ImageView
+                    android:id="@+id/imgToBank"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_bank"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="To Bank"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgToBank"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Beneficiary Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/beneficiaryBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/toBankBtn"
+                app:layout_constraintTop_toTopOf="@id/toOtherBtn">
+
+                <ImageView
+                    android:id="@+id/imgBeneficiary"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_bene"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Beneficiary"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgBeneficiary"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/billPaymentTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="20dp"
+                android:text="Bill &amp; Utility Payments"
+                android:textColor="#000000"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/toOtherBtn" />
+
+            <!-- Recharge Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/rechargeBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/telephoneBtn"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/billPaymentTitle">
+
+                <ImageView
+                    android:id="@+id/imgRecharge"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_recharge"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Recharge"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgRecharge"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Telephone Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/telephoneBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/dthBtn"
+                app:layout_constraintStart_toEndOf="@id/rechargeBtn"
+                app:layout_constraintTop_toTopOf="@id/rechargeBtn">
+
+                <ImageView
+                    android:id="@+id/imgTelephone"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_telephone"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Telephone"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgTelephone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- DTH Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/dthBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/electricityBtn1"
+                app:layout_constraintStart_toEndOf="@id/telephoneBtn"
+                app:layout_constraintTop_toTopOf="@id/rechargeBtn">
+
+                <ImageView
+                    android:id="@+id/imgDth"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_dth"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="DTH"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgDth"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Electricity Button 1 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/electricityBtn1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/dthBtn"
+                app:layout_constraintTop_toTopOf="@id/rechargeBtn">
+
+                <ImageView
+                    android:id="@+id/imgElectricity1"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_ele"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Electricity"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgElectricity1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Gas Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/gasBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/insuranceBtn"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rechargeBtn">
+
+                <ImageView
+                    android:id="@+id/imgGas"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_gas"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Gas"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgGas"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Insurance Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/insuranceBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/postpaidBtn"
+                app:layout_constraintStart_toEndOf="@id/gasBtn"
+                app:layout_constraintTop_toTopOf="@id/gasBtn">
+
+                <ImageView
+                    android:id="@+id/imgInsurance"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_insurance"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Insurance"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgInsurance"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Postpaid Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/postpaidBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/electricityBtn2"
+                app:layout_constraintStart_toEndOf="@id/insuranceBtn"
+                app:layout_constraintTop_toTopOf="@id/gasBtn">
+
+                <ImageView
+                    android:id="@+id/imgPostpaid"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_postpaid"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Postpaid"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgPostpaid"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Electricity Button 2 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/electricityBtn2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/postpaidBtn"
+                app:layout_constraintTop_toTopOf="@id/gasBtn">
+
+                <ImageView
+                    android:id="@+id/imgElectricity2"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_electricity"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Electricity"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgElectricity2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Loan Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/loanBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/otherBtn"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/gasBtn">
+
+                <ImageView
+                    android:id="@+id/imgLoan"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_loan"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Loan"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgLoan"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Other Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/otherBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/rechargeHistoryBtn"
+                app:layout_constraintStart_toEndOf="@id/loanBtn"
+                app:layout_constraintTop_toTopOf="@id/loanBtn">
+
+                <ImageView
+                    android:id="@+id/imgOther"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_add"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Other"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgOther"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Recharge History Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/rechargeHistoryBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/billHistoryBtn"
+                app:layout_constraintStart_toEndOf="@id/otherBtn"
+                app:layout_constraintTop_toTopOf="@id/loanBtn">
+
+                <ImageView
+                    android:id="@+id/imgRechargeHistory"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_recharge_history"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Recharge\nHistory"
+                    android:textAlignment="center"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgRechargeHistory"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Bill History Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/billHistoryBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/rechargeHistoryBtn"
+                app:layout_constraintTop_toTopOf="@id/loanBtn">
+
+                <ImageView
+                    android:id="@+id/imgBillHistory"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_bill_history"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Bill Payment\nHistory"
+                    android:textAlignment="center"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgBillHistory"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/servicesTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="20dp"
+                android:text="Services"
+                android:textColor="#000000"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/loanBtn" />
+
+            <!-- Branches Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/branchesBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/atmBtn"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/servicesTitle">
+
+                <ImageView
+                    android:id="@+id/imgBranches"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_branches"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Branches"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgBranches"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ATM Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/atmBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/servicePointBtn"
+                app:layout_constraintStart_toEndOf="@id/branchesBtn"
+                app:layout_constraintTop_toTopOf="@id/branchesBtn">
+
+                <ImageView
+                    android:id="@+id/imgAtm"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_atm"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="ATM"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgAtm"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Service Point Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/servicePointBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/payCardBtn"
+                app:layout_constraintStart_toEndOf="@id/atmBtn"
+                app:layout_constraintTop_toTopOf="@id/branchesBtn">
+
+                <ImageView
+                    android:id="@+id/imgServicePoint"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_service_point"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Service Point"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgServicePoint"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Pay Card Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/payCardBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/rounded_white_bg"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/servicePointBtn"
+                app:layout_constraintTop_toTopOf="@id/branchesBtn">
+
+                <ImageView
+                    android:id="@+id/imgPayCard"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_pay_card"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Pay Card"
+                    android:textColor="#000000"
+                    android:textSize="11sp"
+                    app:layout_constraintTop_toBottomOf="@id/imgPayCard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Last Login -->
+            <TextView
+                android:id="@+id/lastLoginText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Last Login: 31 Jul 2025 • 11:56 AM"
+                android:textColor="#666666"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/branchesBtn" />
+
+            <View
+                android:layout_width="120dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="8dp"
+                android:background="#2D2D44"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lastLoginText" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
